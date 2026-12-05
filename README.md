@@ -14,13 +14,13 @@ ExecStart=/usr/local/imugi-panel/imugi-panel
 ```
 After installing the `mita` and `imugi-panel` packages on your server, enable the panel service and restart it:
 
-```bash
+```
 systemctl enable imugi-panel; systemctl restart imugi-panel
 ```
 
 Check the status of the `imugi-panel` service and copy the credentials displayed in its output for your first login (similar to the following):
 
-```text
+```
 ==============================================
  Panel admin created
    username: admin
@@ -32,7 +32,7 @@ Forward the panel's local port `8686` on the server to a local port on your comp
 
 `http://127.0.0.1:2222`
 
-```bash
+```
 ssh -p 22022 -L 2222:127.0.0.1:8686 user@YOUR_VPS_IP
 ```
 
