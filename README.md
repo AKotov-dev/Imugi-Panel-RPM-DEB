@@ -1,6 +1,6 @@
 # Imugi-Panel-RPM-DEB
 
-RPM/DEB packages for the web-based administration panel for the **mieru/mita** proxy server.
+RPM/DEB self-contained packages for the web-based administration panel for the **mieru/mita** proxy server.
 
 - **Imugi-Panel:** https://github.com/FJCrux/Imugi-Panel
 - **mita** (the server component): https://github.com/enfein/mieru
