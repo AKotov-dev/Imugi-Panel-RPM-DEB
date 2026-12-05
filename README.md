@@ -5,7 +5,7 @@ RPM/DEB self-contained packages for the web-based administration panel for the *
 - **Imugi-Panel:** https://github.com/FJCrux/Imugi-Panel
 - **mita** (the server component): https://github.com/enfein/mieru
 
-**Dependencies:** [mita](https://github.com/enfein/mieru/releases), systemd
+**Dependencies:** [mita](https://github.com/enfein/mieru/releases)
 
 After installing the `mita` and `imugi-panel` packages on your server, enable the panel service and restart it:
 
