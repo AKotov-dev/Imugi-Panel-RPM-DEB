@@ -7,6 +7,11 @@ RPM/DEB self-contained packages for the web-based administration panel for the *
 
 **Dependencies:** [mita](https://github.com/enfein/mieru/releases)
 
+```
+WorkingDirectory=/usr/local/imugi-panel
+EnvironmentFile=/usr/local/imugi-panel/imugi-panel.env
+ExecStart=/usr/local/imugi-panel/imugi-panel
+```
 After installing the `mita` and `imugi-panel` packages on your server, enable the panel service and restart it:
 
 ```bash
