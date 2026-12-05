@@ -41,6 +41,6 @@ For convenient and automated connections, you can use [MyTunnel](https://github.
 - **Settings → Panel Administrator:** You can change the administrator's `username` and `password` here.
 - **Users → Add User:** Enter a username and save.
 - In the user's row, click **Connect → Manual Import**. Copy the `mierus://...` link to your clipboard or scan the QR code.
-- You can paste the copied link into a client such as Hiddify, NekoBox, Exclave, and others.
+- You can paste the copied link into a client such as [Hiddify](https://github.com/AKotov-dev/Hiddify-RPM), NekoBox, Exclave, and others.
 - Connect and enjoy!
 
