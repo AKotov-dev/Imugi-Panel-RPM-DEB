@@ -1,37 +1,46 @@
 # Imugi-Panel-RPM-DEB
-RPM/DEB packages for the web-based admin panel for the mieru/mita proxy server
 
-+ **Imugi-Panel**: https://github.com/FJCrux/Imugi-Panel
-+ **mita** (собственно сервер): https://github.com/enfein/mieru
+RPM/DEB packages for the web-based administration panel for the **mieru/mita** proxy server.
 
-**Зависимости** (RPM/DEB): [mita](https://github.com/enfein/mieru/releases), systemd
+- **Imugi-Panel:** https://github.com/FJCrux/Imugi-Panel
+- **mita** (the server component): https://github.com/enfein/mieru
 
-После установки на сервер пакетов `mita` и `imugi-panel` активируйте сервис запуска панели и перезапустите его:
-```
+**Dependencies:** [mita](https://github.com/enfein/mieru/releases), systemd
+
+After installing the `mita` and `imugi-panel` packages on your server, enable the panel service and restart it:
+
+```bash
 systemctl enable imugi-panel; systemctl restart imugi-panel
 ```
-Получаем статус сервиса `imugi-panel` и копируем из него данные для первого входа (вроде этого): 
-```
+
+Check the status of the `imugi-panel` service and copy the credentials displayed in its output for your first login (similar to the following):
+
+```text
 ==============================================
  Panel admin created
    username: admin
    password: SpiTL2J5oLe7vdkA
  Change it in Settings after first login.
 ```
-Прокидываем локальный порт панели `8686` с сервера на локальный порт компа, например `2222` через SSH-туннель и подключаемся к панели http://127.0.0.1:2222 через браузер.
-```
-ssh -p 22022 -L 2222:127.0.0.1:8686 user@IP_вашего_VPS
-```
-+ **-p 22022** — SSH-порт на сервере
-+ **-L 2222:127.0.0.1:8686** — проброс порта `8686` с VPS на локальный порт `2222`
 
-Для удобства и автоматизации подключения можно использовать [MyTunnel](https://github.com/AKotov-dev/MyTunnel).
+Forward the panel's local port `8686` on the server to a local port on your computer, for example `2222`, using an SSH tunnel. Then open the panel in your browser at:
 
-+ Введите полученные ранее данные `username` / `password` и зайдите в панель управления
-+ Настройки - Сервер: здесь вводим "Публичный адрес (для приложений клиентов)", Сохраняем
-+ Настройки - Администратор панели: Здесь можно изменить `имя` Администратора и `пароль`
-+ Пользователи - Добавить пользователя: Вводим Имя пользователя, Сохраняем
-+ В строке пользователя жмём "Подключить" - "Ручной импорт" и копируем ссылку mierus://... в буфер или сканируем QR-код
-+ Ссылку из буфера можно вставить в клиент Hiddify, NekoBox, Exclave и т.п.
-+ Подключаемся...
+`http://127.0.0.1:2222`
+
+```bash
+ssh -p 22022 -L 2222:127.0.0.1:8686 user@YOUR_VPS_IP
+```
+
+- **`-p 22022`** — the SSH port on your server.
+- **`-L 2222:127.0.0.1:8686`** — forwards port `8686` on the VPS to local port `2222` on your computer.
+
+For convenient and automated connections, you can use [MyTunnel](https://github.com/AKotov-dev/MyTunnel).
+
+- Enter the previously obtained `username` and `password` to log in to the administration panel.
+- **Settings → Server:** Enter your public address in the **Public address (for client apps)** field and save the changes.
+- **Settings → Panel Administrator:** You can change the administrator's `username` and `password` here.
+- **Users → Add User:** Enter a username and save.
+- In the user's row, click **Connect → Manual Import**. Copy the `mierus://...` link to your clipboard or scan the QR code.
+- You can paste the copied link into a client such as Hiddify, NekoBox, Exclave, and others.
+- Connect and enjoy!
 
