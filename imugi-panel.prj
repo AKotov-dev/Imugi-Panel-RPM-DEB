@@ -5,7 +5,7 @@ name=imugi-panel
 version=1.2.0
 
 [RELEASE]
-release=0.mrx10
+release=1.mrx10
 
 [GROUP]
 group=Accessibility
@@ -31,7 +31,7 @@ urlcopy=https://github.com/FJCrux/Imugi-Panel
 license=GPL-3.0-only
 
 [DEPS]
-deps=mita systemd
+deps=mita
 
 [META]
 meta=0
@@ -44,24 +44,52 @@ deb=1
 
 [FILES]
 0=/usr/local/imugi-panel/imugi-panel
-1=/etc/systemd/system/imugi-panel.service
-2=/usr/share/doc/imugi-panel/
+1=/usr/local/imugi-panel/env.example
+2=/etc/systemd/system/imugi-panel.service
+3=/usr/share/doc/imugi-panel/
 
 [AFTERINSTALL]
 0=#!/bin/bash
 1=
-2=if [ ! -f /usr/local/bin/mita ]
-3=then
-4=ln -sf /usr/bin/mita /usr/local/bin/mita
-5=fi
+2=APP_DIR="/usr/local/imugi-panel"
+3=ENV_FILE="$APP_DIR/imugi-panel.env"
+4=EXAMPLE_FILE="$APP_DIR/env.example"
+5=
+6=# Создаем каталог данных, если его еще нет
+7=mkdir -p /data
+8=chmod 700 /data
+9=
+10=# Копируем шаблон только при первой установке (когда рабочего файла нет)
+11=if [ ! -f "$ENV_FILE" ]; then
+12=cp "$EXAMPLE_FILE" "$ENV_FILE"
+13=chmod 600 "$ENV_FILE"
+14=fi
+15=
+16=if command -v systemctl >/dev/null 2>&1; then
+17=systemctl disable --now mita 2>/dev/null || true
+18=systemctl mask --now mita 2>/dev/null || true
+19=systemctl daemon-reload || true
+20=fi
 
 [AFTERREMOVE]
 0=#!/bin/bash
 1=
-2=if [ $1 -eq 0 ]
-3=then
-4=rm -f  /usr/local/bin/mita
-5=fi
+2=if command -v systemctl >/dev/null 2>&1; then
+3=systemctl daemon-reload || true
+4=# Если это было обновление, мягко перезапускаем сервис с новым бинарником
+5=if [ "$1" = "1" ] || [ "$1" = "upgrade" ]; then
+6=systemctl try-restart imugi-panel || true
+7=fi
+8=fi
+
+[BEFOREREMOVE]
+0=#!/bin/bash
+1=
+2=# Останавливаем сервис только при полном удалении пакета (не при обновлении)
+3=if [ "$1" = "0" ] || [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
+4=systemctl stop imugi-panel || true
+5=systemctl disable imugi-panel || true
+6=fi
 
 [URL32]
 url32=https://github.com/FJCrux/Imugi-Panel
@@ -79,3 +107,6 @@ toolversion=unknown
 0=Imugi Panel is a web admin panel for the mieru proxy server (mita), in the spirit of 3x-ui for Xray. Manage users, ports, routing, and share links from the browser. English and Russian UI.
 1=
 2=Single Go binary with the Vue SPA embedded, shipped as one Docker image that bundles and supervises mita.
+3=
+4=+ Dependency: [mita](https://github.com/enfein/mieru/releases)
+5=+ Additional instructions for configuring the [Imugi-Panel](https://github.com/FJCrux/Imugi-Panel)
