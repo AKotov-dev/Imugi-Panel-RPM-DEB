@@ -21,6 +21,8 @@ systemctl enable imugi-panel; systemctl restart imugi-panel
 Check the status of the `imugi-panel` service and copy the credentials displayed in its output for your first login (similar to the following):
 
 ```
+systemctl status imugi-panel
+...
 ==============================================
  Panel admin created
    username: admin
