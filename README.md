@@ -12,6 +12,8 @@ WorkingDirectory=/usr/local/imugi-panel
 EnvironmentFile=/usr/local/imugi-panel/imugi-panel.env
 ExecStart=/usr/local/imugi-panel/imugi-panel
 ```
+![](https://github.com/AKotov-dev/Imugi-Panel-RPM-DEB/blob/main/dashboard.png)
+
 After installing the `mita` and `imugi-panel` packages on your server, enable the panel service and restart it:
 
 ```
